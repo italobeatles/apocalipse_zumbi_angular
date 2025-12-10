@@ -1,0 +1,112 @@
+<div class="content-header d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <div class="section-title">Painel</div>
+    <h3 class="m-0">Estado geral</h3>
+  </div>
+  <button class="btn btn-outline-primary" (click)="load()" [disabled]="loading">
+    <span *ngIf="loading" class="spinner-border spinner-border-sm"></span>
+    Atualizar
+  </button>
+</div>
+
+<div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+<div class="row" *ngIf="!error">
+  <div class="col-sm-6 col-xl-3" *ngFor="let card of [
+    { label: 'Sobreviventes', value: stats.survivors, icon: 'fa-users', color: 'bg-primary' },
+    { label: 'Infectados', value: stats.infected, icon: 'fa-biohazard', color: 'bg-danger' },
+    { label: 'Saudaveis', value: stats.safe, icon: 'fa-heartbeat', color: 'bg-success' },
+    { label: 'Itens', value: stats.items, icon: 'fa-boxes-stacked', color: 'bg-info' }
+  ]">
+    <div class="small-box" [ngClass]="card.color">
+      <div class="inner">
+        <h3 class="mb-1">{{ card.value }}</h3>
+        <p class="mb-0">{{ card.label }}</p>
+      </div>
+      <div class="icon">
+        <i class="fa-solid" [ngClass]="card.icon"></i>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-lg-7">
+    <div class="card card-outline card-primary h-100">
+      <div class="card-header d-flex align-items-center justify-content-between">
+        <h5 class="mb-0">Sobreviventes</h5>
+        <span class="badge bg-secondary">{{ survivors.length }} ativos</span>
+      </div>
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-striped mb-0 align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>Nome</th>
+                <th>Sexo</th>
+                <th>Idade</th>
+                <th>Localizacao</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let s of survivors | slice:0:6">
+                <td>{{ s.nome }}</td>
+                <td>{{ s.sexo }}</td>
+                <td>{{ s.idade }}</td>
+                <td>{{ s.latitude }}, {{ s.longitude }}</td>
+                <td>
+                  <span class="badge" [ngClass]="s.zumbi ? 'bg-danger' : 'bg-success'">
+                    {{ s.zumbi ? 'Infectado' : 'Saudavel' }}
+                  </span>
+                </td>
+              </tr>
+              <tr *ngIf="!survivors.length">
+                <td colspan="5" class="text-center py-4 text-muted">Nenhum sobrevivente cadastrado.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card-footer text-muted small">
+        Dados vindos do backend selecionado no environment.
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="card card-outline card-info mb-3">
+      <div class="card-header">
+        <h5 class="mb-0">Recursos mais comuns</h5>
+      </div>
+      <div class="card-body p-0">
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item d-flex justify-content-between align-items-center" *ngFor="let resource of resourceTotals">
+            <span><i class="fa-solid fa-box-open text-info me-2"></i>{{ resource.name }}</span>
+            <span class="badge bg-info">{{ resource.total }}</span>
+          </li>
+          <li class="list-group-item text-muted text-center" *ngIf="!resourceTotals.length">Sem dados de inventario.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card card-outline card-secondary">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Indicadores do relatorio</h5>
+        <span class="badge bg-light text-dark" *ngIf="reportData">Atualizado</span>
+      </div>
+      <div class="card-body">
+        <div *ngIf="reportData; else reportPlaceholder">
+          <div class="d-flex flex-wrap gap-2">
+            <div class="badge bg-primary" *ngFor="let key of (reportData | keyvalue)">
+              {{ key.key }}: {{ key.value }}
+            </div>
+          </div>
+        </div>
+        <ng-template #reportPlaceholder>
+          <p class="text-muted mb-0">Clique em atualizar para buscar o relatorio geral.</p>
+        </ng-template>
+      </div>
+    </div>
+  </div>
+</div>

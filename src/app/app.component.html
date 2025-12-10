@@ -1,0 +1,68 @@
+<div class="wrapper">
+  <nav class="main-header navbar navbar-expand navbar-dark bg-primary shadow-sm">
+    <a class="navbar-brand fw-bold" routerLink="/dashboard">
+      <i class="fa-solid fa-tower-broadcast me-2"></i>Apocalipse Zumbi
+    </a>
+    <ul class="navbar-nav ms-auto">
+      <li class="nav-item">
+        <a class="nav-link" target="_blank" href="https://adminlte.io/">
+          <i class="fa-regular fa-circle-question me-1"></i>AdminLTE
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <aside class="main-sidebar sidebar-dark-primary elevation-4">
+    <a routerLink="/dashboard" class="brand-link text-center">
+      <span class="brand-text fw-bold">Apocalipse Zumbi</span>
+    </a>
+    <div class="sidebar">
+      <nav class="mt-2">
+        <ul class="nav nav-pills nav-sidebar flex-column" role="menu">
+          <li class="nav-item">
+            <a routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="nav-link">
+              <i class="nav-icon fa-solid fa-gauge"></i>
+              <p>Dashboard</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a routerLink="/sobreviventes" routerLinkActive="active" class="nav-link">
+              <i class="nav-icon fa-solid fa-users"></i>
+              <p>Sobreviventes</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a routerLink="/inventario" routerLinkActive="active" class="nav-link">
+              <i class="nav-icon fa-solid fa-boxes-stacked"></i>
+              <p>Inventario</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a routerLink="/troca" routerLinkActive="active" class="nav-link">
+              <i class="nav-icon fa-solid fa-arrow-right-arrow-left"></i>
+              <p>Trocas</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a routerLink="/relatorios" routerLinkActive="active" class="nav-link">
+              <i class="nav-icon fa-regular fa-file-lines"></i>
+              <p>Relatorios</p>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </aside>
+
+  <div class="content-wrapper">
+    <section class="content pt-3">
+      <div class="container-fluid">
+        <router-outlet></router-outlet>
+      </div>
+    </section>
+  </div>
+
+  <footer class="main-footer text-sm text-muted text-center">
+    <div>Backend configurado pelo environment ativo. Bootstrap 5 + AdminLTE.</div>
+  </footer>
+</div>

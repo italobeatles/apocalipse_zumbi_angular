@@ -1,0 +1,24 @@
+body {
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: #f4f6f9;
+}
+
+.card-ghost {
+  background: linear-gradient(135deg, #0d6efd0f, #6c757d0a);
+}
+
+.section-title {
+  letter-spacing: 0.08em;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  color: #6c757d;
+}
+
+.card {
+  border: none;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+}
+
+.table {
+  margin-bottom: 0;
+}

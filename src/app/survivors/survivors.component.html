@@ -1,0 +1,99 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <div class="section-title">Monitoramento</div>
+    <h3 class="m-0">Sobreviventes</h3>
+  </div>
+  <button class="btn btn-outline-primary" (click)="fetch()" [disabled]="loading">
+    <span *ngIf="loading" class="spinner-border spinner-border-sm"></span>
+    Atualizar
+  </button>
+</div>
+
+<div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="card card-outline card-primary h-100">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Lista</h5>
+        <span class="badge bg-secondary">{{ survivors.length }} registros</span>
+      </div>
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>Nome</th>
+                <th>Sexo</th>
+                <th>Idade</th>
+                <th>Localizacao</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let s of survivors">
+                <td>{{ s.nome }}</td>
+                <td>{{ s.sexo }}</td>
+                <td>{{ s.idade }}</td>
+                <td>{{ s.latitude }}, {{ s.longitude }}</td>
+                <td>
+                  <span class="badge" [ngClass]="s.zumbi ? 'bg-danger' : 'bg-success'">
+                    {{ s.zumbi ? 'Infectado' : 'Saudavel' }}
+                  </span>
+                </td>
+              </tr>
+              <tr *ngIf="!survivors.length">
+                <td colspan="5" class="text-center text-muted py-4">Nenhum sobrevivente encontrado.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card-footer text-muted small">Dados da API selecionada no environment.</div>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="card card-outline card-success">
+      <div class="card-header">
+        <h5 class="mb-0">Cadastrar sobrevivente</h5>
+      </div>
+      <div class="card-body">
+        <form (ngSubmit)="submit()" [formGroup]="form" class="row g-3">
+          <div class="col-12">
+            <label class="form-label">Nome</label>
+            <input class="form-control" formControlName="nome" />
+            <div class="invalid-feedback d-block" *ngIf="form.controls.nome.invalid && form.controls.nome.touched">
+              Informe o nome.
+            </div>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Sexo</label>
+            <select class="form-select" formControlName="sexo">
+              <option value="M">M</option>
+              <option value="F">F</option>
+              <option value="O">O</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Idade</label>
+            <input type="number" class="form-control" formControlName="idade" />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Latitude</label>
+            <input type="number" step="any" class="form-control" formControlName="latitude" />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Longitude</label>
+            <input type="number" step="any" class="form-control" formControlName="longitude" />
+          </div>
+          <div class="col-12 d-flex justify-content-end">
+            <button class="btn btn-success" type="submit" [disabled]="loading">
+              <span *ngIf="loading" class="spinner-border spinner-border-sm"></span>
+              Salvar
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

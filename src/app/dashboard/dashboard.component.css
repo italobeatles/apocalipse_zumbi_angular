@@ -1,0 +1,13 @@
+.small-box {
+  min-height: 140px;
+  border-radius: 0.65rem;
+}
+
+.small-box .icon {
+  color: rgba(255, 255, 255, 0.6);
+  top: 12px;
+}
+
+.card-outline {
+  border-top: 3px solid rgba(13, 110, 253, 0.4);
+}

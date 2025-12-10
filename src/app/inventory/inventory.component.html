@@ -1,0 +1,47 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <div class="section-title">Logistica</div>
+    <h3 class="m-0">Inventario</h3>
+  </div>
+  <button class="btn btn-outline-primary" (click)="fetch()" [disabled]="loading">
+    <span *ngIf="loading" class="spinner-border spinner-border-sm"></span>
+    Atualizar
+  </button>
+</div>
+
+<div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+<div class="card card-outline card-info">
+  <div class="card-header d-flex align-items-center justify-content-between">
+    <h5 class="mb-0">Recursos por sobrevivente</h5>
+    <span class="badge bg-secondary">{{ inventory.length }} linhas</span>
+  </div>
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Sobrevivente</th>
+            <th>Recurso</th>
+            <th>Quantidade</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngIf="loading">
+            <td colspan="3" class="text-center py-4">
+              <div class="spinner-border"></div>
+            </td>
+          </tr>
+          <tr *ngFor="let item of inventory">
+            <td>{{ item.sobrevivente_nome || item.sobrevivente_id }}</td>
+            <td>{{ item.recurso || item.id_recurso }}</td>
+            <td>{{ item.quantidade }}</td>
+          </tr>
+          <tr *ngIf="!inventory.length && !loading">
+            <td colspan="3" class="text-center text-muted py-4">Nenhum item encontrado.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

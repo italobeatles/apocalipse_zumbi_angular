@@ -1,0 +1,46 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <div class="section-title">Negociacao</div>
+    <h3 class="m-0">Troca de itens</h3>
+  </div>
+  <div class="text-end">
+    <span class="badge bg-light text-dark">JSON de itens: {{ sampleJson }}</span>
+  </div>
+</div>
+
+<div *ngIf="message" class="alert alert-success">{{ message }}</div>
+<div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+<div class="card card-outline card-warning">
+  <div class="card-header">
+    <h5 class="mb-0">Registrar troca</h5>
+  </div>
+  <div class="card-body" [formGroup]="form">
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label">Sobrevivente origem</label>
+        <input type="number" class="form-control" formControlName="sobrevivente_origem">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Sobrevivente destino</label>
+        <input type="number" class="form-control" formControlName="sobrevivente_destino">
+      </div>
+    </div>
+    <div class="row g-3 mt-3">
+      <div class="col-md-6">
+        <label class="form-label">Itens origem (JSON)</label>
+        <textarea class="form-control" rows="3" formControlName="itens_origem" placeholder='{{ sampleJson }}'></textarea>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Itens destino (JSON)</label>
+        <textarea class="form-control" rows="3" formControlName="itens_destino"></textarea>
+      </div>
+    </div>
+    <div class="d-flex justify-content-end mt-3">
+      <button class="btn btn-warning" (click)="submit()" [disabled]="loading">
+        <span *ngIf="loading" class="spinner-border spinner-border-sm"></span>
+        Enviar troca
+      </button>
+    </div>
+  </div>
+</div>
